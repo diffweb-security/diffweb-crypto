@@ -61,8 +61,9 @@ warning; it doesn't block the call.
 - 6-digit PIN: the key is made from the PIN and a secret half the server hands out only after a proof of the
   right PIN. 10 wrong tries delete the backup, so the PIN can't be guessed offline from the database alone.
 
-**Forward secrecy (in testing).** New chats get a new key version every week, and key versions no stored message
-uses any more are deleted from the server. Not yet on for everyone.
+**Forward secrecy (weekly, since 16 Dec 2026).** Every new chat and group gets a new key version every 7 days, and key
+versions that no stored message, file or capsule uses any more are deleted from the server. Chats made before
+12 Dec 2026 are not changed.
 
 ## What the server can see
 
@@ -76,8 +77,8 @@ staff only with a report or legal request. See [diffweb.com/security](https://di
 - **Website code comes from our server on each visit.** Someone who controls the server could serve different
   code to the website. The apps don't have this problem (code is fixed in the store build). Compare the checksum
   above if you want to check.
-- **Forward secrecy is not on for everyone yet.** Until it is, a stolen device key can open older messages of
-  that device's chats.
+- **Forward secrecy is weekly, not per message.** A stolen device key can open messages of the current week (and
+  older ones still kept), unlike apps that change the key with every message. Chats made before 12 Dec 2026 are not covered.
 - **A 6-digit backup PIN is only as strong as the server's try limit.** Use the recovery code if you want a
   backup that doesn't depend on the server.
 - **Metadata** (who talks to whom, when) is visible to the server, as listed above.
