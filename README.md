@@ -11,17 +11,20 @@ Only the encryption code is here. The rest of DiffWeb (server, feed, games, paym
 | File | What it is |
 |---|---|
 | `web/e2e.js` | Browser side, served as `https://diffweb.com/assets/e2e.js`. Uses only the browser's built-in WebCrypto. The file also holds a few small display helpers (icons, PIN boxes); the encryption parts are at the top. |
+| `web/notes.js` | Browser side Private notes, served as `https://diffweb.com/assets/notes.js`. Passcode never leaves the device (PBKDF2-SHA256, 400,000 rounds, then AES-256-GCM per note). Also holds the notes screen code. |
 | `app/lib/core/e2e.dart` | App side primitives (Dart, PointyCastle). Matches `e2e.js` byte for byte. |
 | `app/lib/core/room_e2e.dart` | App side room keys, device keys, history sharing and backup. |
 | `app/lib/core/secret.dart` | App side Secret Share and Time Capsule links. |
 
-You can check that the website serves this exact file:
+You can check that the website serves these exact files:
 
 ```
 curl -s https://diffweb.com/assets/e2e.js | sha256sum
+curl -s https://diffweb.com/assets/notes.js | sha256sum
 ```
 
-and compare with `CHECKSUMS.txt`.
+and compare with `CHECKSUMS.txt`. Whenever one of these files changes on the website or in the apps, this
+repository is updated at the same time, and the commit history shows every change.
 
 ## How it works
 
