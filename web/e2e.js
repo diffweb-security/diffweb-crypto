@@ -1295,7 +1295,7 @@
       if (!r.backup && !dev.fresh && Date.now() - later > 7 * 86400e3 && page === '/app/chats') backupCard(u, dev, kb);
       else if (!r.backup && !dev.fresh && Date.now() - later > 7 * 86400e3 && (page === '/app/chat' || page === '/app/circles')) {
         var parts = [el('b', null, '🔐 Protect your messages.'), el('span', null, ' Your chats are end-to-end encrypted, so only your devices have the keys. Set a 6-digit backup PIN so you can get them back if you lose this device.')];
-        if (isIOS && !standalone) parts.push(el('span', 'muted', ' On iPhone, also add DiffWeb to your Home Screen (Share → Add to Home Screen): Safari can clear website data after 7 days without a visit.'));
+        if (isIOS && !standalone) parts.push(el('span', 'muted', ' On iPhone, the DiffWeb app from the App Store keeps your keys safer: Safari can clear website data after 7 days without a visit.'));
         var bb = banner(parts), brow = el('div', 'e2e-actions'); bb.appendChild(brow);
         var a2 = el('a', 'btn small primary', 'Set a backup PIN'); a2.href = '/app/settings#devices'; brow.appendChild(a2);
         brow.appendChild(btn('Later', 'ghost', function () { try { localStorage.setItem(kb, String(Date.now())); } catch (e) { } bb.remove(); }));
